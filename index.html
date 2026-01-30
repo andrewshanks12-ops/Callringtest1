@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallRing | Engineering-Led Cloud Telephony | Fife, Scotland</title>
+    <meta name="description" content="Modern cloud telephony solutions from Fife. No contracts, 30-day terms. Speak with engineers, not salespeople. Act before the 2027 copper network switch-off.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --accent: #d4af37;
+            --dark: #0f1e2e;
+            --light: #f5f7fa;
+            --warning: #ff4444;
+            --success: #2ecc71;
+            --text: #2c3e50;
+            --gradient: linear-gradient(135deg, #1e3a5f 0%, #2c4a6b 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .nav-contact {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-family: 'Archivo', sans-serif;
+        }
+        
+        .contact-item:hover {
+            color: var(--accent);
+        }
+        
+        .contact-item:hover .contact-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .contact-item:hover .contact-icon::before {
+            color: white;
+        }
+        
+        .contact-icon {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .contact-icon::before {
+            color: var(--accent);
+            transition: color 0.3s ease;
+        }
+        
+        .contact-icon.phone::before {
+            content: '📞';
+        }
+        
+        .contact-icon.email::before {
+            content: '✉️';
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo-icon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        
+        .logo-ring1, .logo-ring2, .logo-ring3 {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+        }
+        
+        .logo-ring1 {
+            width: 24px;
+            height: 24px;
+            top: 18px;
+            left: 18px;
+            border-width: 3px;
+            animation: pulse-ring 5s ease-out infinite;
+        }
+        
+        .logo-ring2 {
+            width: 42px;
+            height: 42px;
+            top: 9px;
+            left: 9px;
+            opacity: 0.6;
+            border-width: 2.5px;
+            animation: pulse-ring 5s ease-out 0.3s infinite;
+        }
+        
+        .logo-ring3 {
+            width: 60px;
+            height: 60px;
+            top: 0;
+            left: 0;
+            opacity: 0.3;
+            border-width: 2px;
+            animation: pulse-ring 5s ease-out 0.6s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+        }
+        
+        .logo-text {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-nav.active {
+            max-height: 500px;
+        }
+        
+        .mobile-nav ul {
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        .mobile-nav li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-nav a:hover {
+            background: var(--light);
+            color: var(--accent);
+            padding-left: 2.5rem;
+        }
+        
+        .mobile-contact {
+            padding: 1rem 2rem;
+            border-top: 2px solid var(--light);
+        }
+        
+        .mobile-contact a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 0;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .mobile-contact .contact-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(30, 58, 95, 0.3) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .urgency-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 68, 68, 0.2);
+            border: 2px solid var(--warning);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .urgency-icon {
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .hero h1 span {
+            color: var(--accent);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+        
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+        
+        .btn {
+            padding: 1.1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #0f1e2e;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: #b8941e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.5);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Countdown Section */
+        .countdown-section {
+            background: var(--warning);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .countdown-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+        }
+        
+        .countdown-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-content h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .countdown-content p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text);
+            opacity: 0.8;
+        }
+        
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-left-color: var(--accent);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: var(--text);
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        
+        /* Engineering Focus Section */
+        .engineering-focus {
+            padding: 6rem 2rem;
+            background: var(--dark);
+            color: white;
+            position: relative;
+        }
+        
+        .engineering-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .engineering-text h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .engineering-text h2 span {
+            color: var(--accent);
+        }
+        
+        .engineering-text p {
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .engineering-points {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .engineering-points li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .engineering-points li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .engineering-image {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(30, 58, 95, 0.2));
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .engineering-image-placeholder {
+            font-size: 8rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        /* Solutions Section */
+        .solutions {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .solutions-grid {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .solution-tier {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-tier:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+        
+        .tier-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .solution-tier h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .solution-tier ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .solution-tier li {
+            padding: 0.7rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            color: var(--text);
+        }
+        
+        .solution-tier li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.5rem;
+            line-height: 0.7;
+        }
+        
+        /* Local Section */
+        .local-business {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+        
+        .local-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .local-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .local-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .local-badge {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--primary);
+            color: white;
+        }
+        
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .engineering-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-contact {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .mobile-nav {
+                display: block;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                min-height: auto;
+                padding: 4rem 0;
+            }
+            
+            .cta-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <div class="logo-ring3"></div>
+                    <div class="logo-ring2"></div>
+                    <div class="logo-ring1"></div>
+                </div>
+                <span class="logo-text">CallRing</span>
+            </a>
+            <div class="nav-content">
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-contact">
+                <a href="tel:01592123123" class="contact-item">
+                    <span class="contact-icon phone"></span>
+                    <span>01592 123123</span>
+                </a>
+                <a href="/cdn-cgi/l/email-protection#83e6ede4eaede6e6f1f0c3e0e2efeff1eaede4ade0ecadf6e8" class="contact-item">
+                    <span class="contact-icon email"></span>
+                    <span><span class="__cf_email__" data-cfemail="01646f66686f646473724162606d6d73686f662f626e2f746a">[email&#160;protected]</span></span>
+                </a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav">
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-contact">
+            <a href="tel:01592123123">
+                <span class="contact-icon phone"></span>
+                <span>01592 123123</span>
+            </a>
+            <a href="/cdn-cgi/l/email-protection#c3a6ada4aaada6a6b1b083a0a2afafb1aaada4eda0acedb6a8">
+                <span class="contact-icon email"></span>
+                <span><span class="__cf_email__" data-cfemail="771219101e19121205043714161b1b051e191059141859021c">[email&#160;protected]</span></span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="urgency-banner">
+                <span class="urgency-icon">!</span>
+                <span>URGENT: Copper Network Switches Off January 2027</span>
+            </div>
+            <h1>Modern Telephony for<br><span>Modern Business</span></h1>
+            <p class="hero-subtitle">The copper network is being retired. Don't get caught unprepared. Switch to CallRing's cloud telephony solution today—no contracts, no sales pressure, just expert engineering support from Fife.</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary">Get Started Today</a>
+                <a href="#solutions" class="btn btn-secondary">Explore Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section">
+        <div class="countdown-content">
+            <h2>The Deadline is Real. The Clock is Ticking.</h2>
+            <p>Openreach will retire the copper PSTN network by 31st January 2027. Businesses still on analogue lines must transition to digital telephony.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Why Choose CallRing?</h2>
+            <p>No-nonsense cloud telephony built by engineers, for business.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔓</div>
+                <h3>No Fixed Contracts</h3>
+                <p>30-day terms only. We earn your business every month. No lock-ins, no penalties, complete flexibility to adapt as your needs change.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Engineers, Not Sales</h3>
+                <p>When you call CallRing, you speak directly with qualified telecommunications engineers who understand your technical requirements and business challenges.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Bespoke Solutions</h3>
+                <p>As a local Fife business, we tailor solutions to your exact requirements. One size never fits all—we build systems that work for you.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏴</div>
+                <h3>Local Scottish Business</h3>
+                <p>Based in Fife, serving Scotland and beyond. Local support, rapid response times, and a genuine understanding of Scottish business needs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Future-Proof Technology</h3>
+                <p>Built on the NTA Mobex platform—enterprise-grade cloud infrastructure that scales with your business and stays ahead of technological change.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Rapid Deployment</h3>
+                <p>Don't wait months for implementation. We get you up and running quickly, minimizing disruption to your operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Focus Section -->
+    <section class="engineering-focus" id="about">
+        <div class="engineering-content">
+            <div class="engineering-text">
+                <h2>Engineering-Led.<br><span>Customer-Focused.</span></h2>
+                <p>At CallRing, we're telecommunications professionals first and foremost. We believe in honest, technical conversations about what your business actually needs—not aggressive sales tactics or inflated packages.</p>
+                <ul class="engineering-points">
+                    <li>Direct access to qualified telecommunications engineers</li>
+                    <li>Transparent technical advice and honest recommendations</li>
+                    <li>Solutions designed around your workflow, not our profit margin</li>
+                    <li>Ongoing support from people who understand the technology</li>
+                    <li>No jargon, no upselling, no pressure—just expertise</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Speak to an Engineer</a>
+            </div>
+            <div class="engineering-image">
+                <div class="engineering-image-placeholder">📞</div>
+                <p style="font-size: 1.2rem; opacity: 0.8;">Real engineers. Real solutions. Real results.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="section-header">
+            <h2>Solutions That Scale With You</h2>
+            <p>From basic telephony to enterprise unified communications—we meet you where you are.</p>
+        </div>
+        <div class="solutions-grid">
+            <div class="solution-tier">
+                <span class="tier-badge">Essential</span>
+                <h3>Basic Cloud Telephony</h3>
+                <p>Simple, reliable phone service for small businesses making the essential switch from copper.</p>
+                <ul>
+                    <li>Cloud-hosted phone system</li>
+                    <li>Number portability</li>
+                    <li>Basic IP handsets included</li>
+                    <li>Call routing & forwarding</li>
+                    <li>Voicemail to email</li>
+                    <li>30-day rolling contract</li>
+                </ul>
+            </div>
+            <div class="solution-tier">
+                <span class="tier-badge">Professional</span>
+                <h3>Advanced Communications</h3>
+                <p>Feature-rich unified communications for growing businesses that demand more.</p>
+                <ul>
+                    <li>Everything in Essential, plus:</li>
+                    <li>HD audio quality</li>
+                    <li>Auto attendant & call queues</li>
+                    <li>Call recording capabilities</li>
+                    <li>Mobile app integration</li>
+                    <li>Multi-site support</li>
+                    <li>Analytics & reporting</li>
+                </ul>
+            </div>
+            <div class="solution-tier">
+                <span class="tier-badge">Enterprise</span>
+                <h3>Full Unified Communications</h3>
+                <p>Complete enterprise-grade communications platform with AI-powered features.</p>
+                <ul>
+                    <li>Everything in Professional, plus:</li>
+                    <li>AI call transcription</li>
+                    <li>Advanced analytics & insights</li>
+                    <li>CRM integrations</li>
+                    <li>Video conferencing</li>
+                    <li>High-end tablet-based phones</li>
+                    <li>Priority engineer support</li>
+                    <li>Dedicated account management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Options -->
+    <section class="features" style="background: white;">
+        <div class="section-header">
+            <h2>Flexible Hardware Options</h2>
+            <p>Choose the setup that matches your working style and budget.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>Headset-Only Setup</h3>
+                <p>Minimal desk footprint. Perfect for remote workers or hot-desking environments. Professional softphone application with full feature access.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">☎️</div>
+                <h3>Standard IP Handsets</h3>
+                <p>Traditional desk phones with modern capabilities. Reliable, familiar, and feature-packed. Multiple models to suit different roles and budgets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Tablet-Based Phones</h3>
+                <p>High-end touchscreen devices for executives and reception. Video calling, presence management, and premium audio in a sleek package.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Business Section -->
+    <section class="local-business">
+        <div class="local-content">
+            <h2>Proudly Serving Fife & Beyond</h2>
+            <p>As a local Fife business, we understand the unique needs of Scottish companies. Whether you're a family-run shop in Dunfermline, a professional services firm in St Andrews, or a manufacturing business in Glenrothes, we provide personalized service that national providers simply can't match.</p>
+            <p>We're here when you need us—no call centres, no outsourced support, just local expertise you can count on.</p>
+            <div class="local-badge">🏴 Based in Fife, Scotland</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <h2>Ready to Make the Switch?</h2>
+            <p>Don't wait until the copper network shuts down. Speak to a CallRing engineer today and discover how easy the transition can be.</p>
+            
+            <div class="contact-form">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company *</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="users">Approximate Number of Users</label>
+                        <select id="users" name="users">
+                            <option value="">Select...</option>
+                            <option value="1-5">1-5 users</option>
+                            <option value="6-10">6-10 users</option>
+                            <option value="11-25">11-25 users</option>
+                            <option value="26-50">26-50 users</option>
+                            <option value="51+">51+ users</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell us about your requirements</label>
+                        <textarea id="message" name="message" placeholder="What challenges are you facing with your current phone system? What features are most important to your business?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Request a Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>CallRing</h3>
+                <p>Engineering-led cloud telephony solutions for modern businesses. Based in Fife, serving Scotland and beyond with honest expertise and no-contract flexibility.</p>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem;">Powered by NTA Mobex Platform</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.openreach.com/upgrading-the-UK-to-digital-phone-lines" target="_blank">Copper Switch-Off Info</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CallRing. All rights reserved. | Fife, Scotland</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.querySelector('.mobile-nav');
+        
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.mobile-nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenuBtn.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+
+        // Form submission handler
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your interest! A CallRing engineer will contact you within 24 hours. For immediate assistance, please call us directly.');
+            });
+        }
+    </script>
+</body>
+</html>
